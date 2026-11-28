@@ -54,21 +54,13 @@
 	color: var(--ink);
 }
 
-/* The spectrum ribbon under the header: decorative only, as the design system allows. */
+/* The ribbon under the header, in the accent: the spectrum is an audience's own, and this site belongs to none. */
 .header::after {
 	content: '';
 	position: absolute;
 	inset: auto 0 -1px 0;
 	height: 3px;
-	background: linear-gradient(
-		90deg,
-		var(--spectrum-1) 0 16.66%,
-		var(--spectrum-2) 16.66% 33.33%,
-		var(--spectrum-3) 33.33% 50%,
-		var(--spectrum-4) 50% 66.66%,
-		var(--spectrum-5) 66.66% 83.33%,
-		var(--spectrum-6) 83.33% 100%
-	);
+	background: var(--accent);
 	pointer-events: none;
 }
 .page > header {
