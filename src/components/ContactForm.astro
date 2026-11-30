@@ -1,0 +1,95 @@
+---
+// The developer contact form. Like audiencekit.com/talk it posts form-encoded to the API (POST /v1/public/contact,
+// ContactRequestsController), which keeps the message for platform admins (Olympus > Contact requests), pushes them,
+// and emails it once mail is set up. The API lets this site read its answer (SiteCors). If sending fails, the page
+// offers the same message as an email instead.
+const CONTACT_API = 'https://api.audiencekit.com/v1/public/contact';
+const CONTACT_EMAIL = 'rick@lovewins.media';
+const topics = [
+  ['developer', 'Building on AudienceKit (API, SDKs, partner apps)'],
+  ['community', 'Running a community or audience'],
+  ['other', 'Licensing, security or something else'],
+];
+---
+<form class="dev-contact not-content" data-contact-form action={CONTACT_API} method="post" novalidate>
+  <div class="dev-contact__row">
+    <label>Your name<input name="name" autocomplete="name" required maxlength="120"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+  </div>
+  <label><span>Company or project <span class="dev-contact__optional">(optional)</span></span><input name="organization" autocomplete="organization" maxlength="200"></label>
+  <label>What’s it about?
+    <select name="interest">{topics.map(([value, label]) => <option value={value}>{label}</option>)}</select>
+  </label>
+  <label>Message<textarea name="message" rows="6" required maxlength="5000" placeholder="What you’re building, and what you need from us."></textarea></label>
+  <label class="dev-contact__honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+  <input type="hidden" name="page_url" data-page-url>
+  <p class="dev-contact__error" data-contact-error role="alert" hidden></p>
+  <button type="submit">Send</button>
+</form>
+<div class="dev-contact__done not-content" data-contact-done hidden tabindex="-1">
+  <p><strong>Thanks, we’ve got it.</strong> We’ll reply to the email you gave us.</p>
+</div>
+
+<script is:inline define:vars={{ contactEmail: CONTACT_EMAIL }}>
+  (function () {
+    var form = document.querySelector('[data-contact-form]');
+    if (!form) return;
+    var error = form.querySelector('[data-contact-error]');
+    var submit = form.querySelector('[type=submit]');
+    var done = document.querySelector('[data-contact-done]');
+    form.querySelector('[data-page-url]').value = location.href;
+    var labels = { name: 'your name', email: 'a valid email', message: 'a message' };
+    function show(text) { error.textContent = text; error.hidden = false; }
+    function emailInstead() {
+      var data = new FormData(form);
+      var link = document.createElement('a');
+      link.href = 'mailto:' + contactEmail + '?subject=' + encodeURIComponent('AudienceKit developers') + '&body=' + encodeURIComponent(data.get('message') + '\n\n' + data.get('name'));
+      link.textContent = 'Send it as an email instead';
+      error.textContent = 'We couldn’t send that just now. ';
+      error.append(link, '.');
+      error.hidden = false;
+    }
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      error.hidden = true;
+      var data = new FormData(form);
+      var missing = ['name', 'email', 'message'].filter(function (f) {
+        var v = String(data.get(f) || '').trim();
+        return !v || (f === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+      });
+      if (missing.length) { show('Please add ' + missing.map(function (f) { return labels[f]; }).join(' and ') + '.'); return; }
+      submit.disabled = true;
+      fetch(form.action, { method: 'POST', body: new URLSearchParams(data) })
+        .then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { return { status: r.status, body: j }; }); })
+        .then(function (res) {
+          submit.disabled = false;
+          if (res.status === 201) { form.hidden = true; done.hidden = false; done.focus(); return; }
+          if (res.status === 422 && res.body && res.body.errors) {
+            var errs = res.body.errors;
+            if (errs.form) { show(errs.form[0].charAt(0).toUpperCase() + errs.form[0].slice(1) + '.'); return; }
+            show('Please check your ' + Object.keys(errs).join(' and ') + '.');
+            return;
+          }
+          if (res.status === 429) { show('That’s a lot of messages from here. Please try again later, or email us.'); return; }
+          emailInstead();
+        })
+        .catch(function () { submit.disabled = false; emailInstead(); });
+    });
+  })();
+</script>
+
+<style>
+  .dev-contact { display: grid; gap: 1rem; margin-top: 1.5rem; max-width: 44rem; }
+  .dev-contact__row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .dev-contact label { display: grid; gap: .4rem; font-size: var(--sl-text-sm); font-weight: 600; color: var(--sl-color-white); }
+  .dev-contact__optional { font-weight: 400; color: var(--sl-color-gray-3); }
+  .dev-contact input, .dev-contact select, .dev-contact textarea { width: 100%; box-sizing: border-box; padding: .65rem .8rem; border-radius: .5rem; border: 1px solid var(--sl-color-gray-5); background: var(--sl-color-black); color: var(--sl-color-white); font: inherit; font-size: 1rem; font-weight: 400; }
+  .dev-contact textarea { resize: vertical; min-height: 9rem; }
+  .dev-contact__honeypot { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .dev-contact__error { margin: 0; color: var(--sl-color-red-high); }
+  .dev-contact__error a { text-decoration: underline; }
+  .dev-contact button { justify-self: start; padding: .6rem 1.4rem; border: 0; border-radius: 999px; background: var(--sl-color-accent); color: var(--sl-color-black); font: inherit; font-weight: 600; cursor: pointer; }
+  .dev-contact button:disabled { opacity: .6; cursor: progress; }
+  .dev-contact__done { margin-top: 1.5rem; }
+  @media (max-width: 50rem) { .dev-contact__row { grid-template-columns: 1fr; } }
+</style>

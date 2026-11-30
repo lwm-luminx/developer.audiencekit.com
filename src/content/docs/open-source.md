@@ -88,4 +88,4 @@ gem 'diverse_shuffle', github: 'lwm-luminx/diverse_shuffle'
 
 ## Contributing
 
-Issues and pull requests are welcome on each library's repository. Security reports go to [hello@audiencekit.com](mailto:hello@audiencekit.com).
+Issues and pull requests are welcome on each library's repository. Security reports go through our [contact form](/contact/).
