@@ -1,20 +1,25 @@
 # StaffKit
 
-Private. The staff side of AudienceKit, for every platform, and the staff apps built on it. Everything here builds
+Private. StaffKit's SwiftUI, StaffKit for Android, and the staff apps built on them. StaffKit is split by kind (Rick,
+2026-11-24): its API modules (StaffKitCore, StaffKitServices, ArbiterModels, ArbiterControl) are open source in the
+public [AudienceKit SDK](https://github.com/lwm-luminx/audience-kit-sdk), and its SwiftUI (StaffKitUI, ArbiterUI,
+SoapboxUI, VenueMarqueeUI, StaffOnboarding) stays here and reaches other apps only as the prebuilt binary package
+[lwm-luminx/staff-kit-binaries](https://github.com/lwm-luminx/staff-kit-binaries) ([docs/BINARY_PACKAGE.md](docs/BINARY_PACKAGE.md)).
+Everything here builds
 on the public [AudienceKit SDK](https://github.com/lwm-luminx/audience-kit-sdk), the `audience-kit-sdk` submodule:
 clone with `git clone --recurse-submodules`, or run `git submodule update --init` after cloning.
 
 | Directory | What it is |
 | --- | --- |
-| [`swift/`](swift/README.md) | StaffKitCore, StaffKit, StaffKitUI, ArbiterUI, SoapboxUI. The manifest is `Package.swift` at the root. |
+| [`swift/`](swift/README.md) | StaffKit (the umbrella), StaffKitUI, StaffOnboarding, ArbiterUI, SoapboxUI, VenueMarqueeUI, the Mac-only ArbiterEngine and ArbiterMac, `arbiterctl`. The API modules they build on are in `audience-kit-sdk/`. The manifest is `Package.swift` at the root. |
 | [`core/`](core/README.md) | StaffCore, Kotlin Multiplatform (to come: generated from the staff schema) |
 | [`android/`](android/README.md) | StaffKit for Android, `com.audiencekit:staffkit`. The Gradle build is the repository root and includes `audience-kit-sdk` |
 | [`apps/`](apps) | Focus, Velvet and Backstage for iOS (`apps/Staff.xcodeproj`, and a project per app), the staff apps for Android (`apps/staff_android`) and the Velvet signage app for Android TV (`apps/signage/android`, its own Gradle build) |
 | [`apps/soapbox/`](apps/soapbox/README.md) | Soapbox for iPhone and iPad: a publication's newsroom (articles, op-eds, publishing and locale pushes) and the audience's review queue and trust (`apps/soapbox/Soapbox.xcodeproj`) |
 | [`apps/arbiter/`](apps/arbiter/README.md) | Arbiter for iPad and Mac, one SwiftUI app: decides what the AI couldn't, and lists what it decided (`apps/arbiter/Arbiter.xcodeproj`) |
 | [`graphql/`](graphql/staff_schema.graphql) | The API's staff GraphQL schema the documents are checked against |
-| `audience-kit-sdk/` | The public SDK, pinned. Bump it after an SDK release: `git -C audience-kit-sdk pull origin main`, then commit the pin. |
-| `scripts/build-binaries.sh` | Builds the Swift libraries as binary XCFrameworks and publishes them to the private `lwm-luminx/staff-kit-binaries` package, for apps outside this repository ([docs/BINARY_PACKAGE.md](docs/BINARY_PACKAGE.md)) |
+| `audience-kit-sdk/` | The public SDK, pinned, with StaffKit's API modules (StaffKitCore, StaffKitServices, ArbiterModels, ArbiterControl) and their tests. Bump it after an SDK release: `git -C audience-kit-sdk pull origin main`, then commit the pin. |
+| `scripts/build-binaries.sh` | Builds the Swift libraries as binary XCFrameworks and publishes them to the public `lwm-luminx/staff-kit-binaries`, the only way apps outside this repository get StaffKit for Swift ([docs/BINARY_PACKAGE.md](docs/BINARY_PACKAGE.md)) |
 | `ci_scripts/` | Xcode Cloud's post-clone script (`apps/ci_scripts` links to it, beside `Staff.xcodeproj`) |
 
 ```sh

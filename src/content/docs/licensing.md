@@ -33,4 +33,4 @@ The general-purpose libraries Love Wins Media publishes, such as graph_query and
 
 The text of this site, the API, the admin consoles and the apps are copyright Love Wins Media, Inc., all rights reserved. The [site's repository](https://github.com/lwm-luminx/developer.audiencekit.com) is public so it can be read and security-scanned, not reused; see its [NOTICE](https://github.com/lwm-luminx/developer.audiencekit.com/blob/main/NOTICE.md).
 
-Questions about licensing: [hello@audiencekit.com](mailto:hello@audiencekit.com).
+Questions about licensing: use our [contact form](/contact/).

@@ -1,14 +1,25 @@
 # StaffKit: the AudienceKit management SDK (Swift)
 
-The private, staff-side modules behind Focus, Velvet and Backstage. They build
-on the public AudienceKit SDK (AudienceCore, AudienceKit, AudienceKitUI), the
-`audience-kit-sdk` submodule, which the root `Package.swift` adds as a local
-package dependency. Build and test from the repository root with `swift build` and
+StaffKit's private SwiftUI behind Focus, Velvet, Backstage, Soapbox and Arbiter. It builds on the
+public AudienceKit SDK, the `audience-kit-sdk` submodule, which the root `Package.swift` adds as a
+local package dependency: AudienceCore, AudienceKit and AudienceKitUI, and StaffKit's open API
+modules, StaffKitCore, StaffKitServices, ArbiterModels and ArbiterControl, which live there (with
+their tests) since SDK 0.97.0. Change those in the submodule and send the change to the SDK. Build and test from the repository root with `swift build` and
 `swift test`.
+
+## Using StaffKit outside this repository
+
+StaffKit's API modules are open source: an app that only needs them adds the AudienceKit SDK by URL. StaffKit's
+SwiftUI ships to other apps only as binaries: add
+[lwm-luminx/staff-kit-binaries](https://github.com/lwm-luminx/staff-kit-binaries) by URL. It has the same products as
+this package, as prebuilt XCFrameworks for iOS, the iOS simulator and macOS, and brings the AudienceKit SDK modules it
+was built against, so don't also add `audience-kit-sdk` from source. This package itself can't be added by URL (its
+SDK dependency is a local submodule), and its source isn't published. How the binaries are built and released:
+[docs/BINARY_PACKAGE.md](../docs/BINARY_PACKAGE.md).
 
 ## Management kits
 
-The package uses seven framework modules:
+The package's main framework modules (`Package.swift` lists them all, with SoapboxUI, VenueMarqueeUI, StaffOnboarding, ArbiterModels and ArbiterControl):
 
 | Framework | Responsibilities | Dependencies |
 | --- | --- | --- |

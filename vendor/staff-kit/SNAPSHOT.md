@@ -1,1 +1,1 @@
-Snapshot of https://github.com/lwm-luminx/staff-kit at 8a29a0454470aa7fea13dfcdcf4dd675975d1caa, taken by scripts/sdks.mjs on 2026-11-24. Refresh it by running the script with a checkout of the repository available.
+Snapshot of https://github.com/lwm-luminx/staff-kit at 348b0e3a2f9bb7b9c4197dfc6193a069bc3d506a, taken by scripts/sdks.mjs on 2026-11-30. Refresh it by running the script with a checkout of the repository available.
