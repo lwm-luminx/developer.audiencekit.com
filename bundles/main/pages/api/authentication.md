@@ -42,6 +42,7 @@ Show only the methods listed. A method with a warning shows it, with Cancel and 
 | Google | `POST /v1/token/google` | `id_token` from Google Identity or Credential Manager, optionally `access_token` and `name`. |
 | Discord | `POST /v1/token/discord` | `ticket` and `verifier` from the browser half of the sign-in (below). |
 | GitHub | `POST /v1/token/github` | `ticket` and `verifier`, the same way. |
+| Your app | `POST /v1/token/exchange` | `subject_token`: a JWT your own backend signed (below). |
 
 Every call also takes `host`, which names the audience (its own verified domain, or `<subdomain>.admin.audiencekit.com`), and a `device`:
 
@@ -73,6 +74,34 @@ GET /v1/token/github/authorize?return_to=https://example.org/account&challenge=<
 ```
 
 The API sends the person to the provider and back to `return_to` with `github_ticket` (or `discord_ticket`), or `github_error` when they cancel. The page then posts the ticket and its verifier to `POST /v1/token/github`. `return_to` must be an https URL on one of the audience's hosts.
+
+### Your app's own sign-in
+
+If your app already has accounts, its people don't have to sign in twice. Your backend signs a short-lived JWT for the signed-in person, your app hands it to the SDK, and the SDK trades it for a session:
+
+```http
+POST /v1/token/exchange
+Content-Type: application/json
+
+{ "subject_token": "<JWT your backend signed>", "host": "example.org", "device": { "identifier": "…", "type": "apple" } }
+```
+
+An admin of the audience first adds your issuer in the console under **Settings › App sign-in**: the `iss` your tokens carry, the `aud` they carry for this audience, the algorithms you sign with, and your JWKS URL or public keys.
+
+| Claim | Rule |
+| --- | --- |
+| `iss` | Exactly the issuer the admin entered. |
+| `aud` | The audience value the admin entered (a string, or a list that includes it). |
+| `sub` | Your stable ID for the person: a string of at most 255 characters, never reused. It is who they are here. |
+| `exp` | Required. Not more than the issuer's maximum lifetime away (an hour unless the admin changed it). Five minutes is plenty. |
+| `iat`, `nbf` | Optional; checked when present. |
+| `jti` | Required unless the admin turned one-time tokens off. Each token is taken once. |
+
+Sign with RS256, PS256 or ES256 (or their 384 and 512 forms) and publish the public key at an https JWKS URL, with a `kid` on each key and token. `alg: none` is never accepted. HS256 works only when the admin sets the issuer up with a shared secret of 32 characters or more.
+
+A refused token gets `401` with `error: "UNAUTHENTICATED"` and a `reason`: `malformed`, `untrusted_issuer`, `algorithm_not_allowed`, `no_key`, `bad_signature`, `wrong_audience`, `expired`, `not_yet_valid`, `missing_claim`, `too_long_lived`, `replayed` or `keys_unavailable`.
+
+The account belongs to this audience alone. It is found by your issuer and `sub`, never by email or name, and it can't connect another provider. A name is taken from the token only when the admin names a claim for it.
 
 ### Connect another provider
 

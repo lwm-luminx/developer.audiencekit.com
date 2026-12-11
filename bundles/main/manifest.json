@@ -1,9 +1,9 @@
 {
   "format": 1,
   "channel": "main",
-  "commit": "383709f65dfa0af10a6e68dc17640711a2472817",
-  "version": "main-20261124T222550-383709f",
-  "builtAt": "2026-11-24T22:25:50.672Z",
+  "commit": "b1b3f89edb40ea16f2cf95dd608c3bbbf29b26d6",
+  "version": "main-20261211T000013-b1b3f89",
+  "builtAt": "2026-12-11T00:00:13.330Z",
   "apiVersion": "2026-10-11",
   "views": [
     {
@@ -38,12 +38,12 @@
     "pages/start/introduction.md"
   ],
   "files": {
-    "graphql/schema.graphql": "acb81851f9f1317b45d856610f4d29ca5991cc4b902c7e93b2d1dd84977838cb",
-    "graphql/schema.json": "1c28cf63cb8e25dc02f79df3240f3ac5f855f5351770f36df83a0491a77313ac",
-    "graphql/staff_schema.graphql": "e55bcac3b1443aeeaa54821e6c4fa099717c4967d7cbe8026b6f70f251979938",
-    "graphql/staff_schema.json": "577d312351c4cd05fc6e844d9e41dc946ed24aeeb8f8bf759f302ae01befaab6",
+    "graphql/schema.graphql": "ba5338dabddd7e97d5fcde1b5c5285ed3b7e13e80e820f6eb630fb82041d26de",
+    "graphql/schema.json": "2847cda99e92b797e26bc4438ae112f6ba5cd4e8d41edf8a3f8a091de5c6672e",
+    "graphql/staff_schema.graphql": "39ea3af74b1e293d663aa36b36b96a39d0dc729332d7aad0463796e1e608e99c",
+    "graphql/staff_schema.json": "d3e76cb3d69842efc15a3311493a7f0bbb233621b3b8b824fe34c95970f102ff",
     "graphql/check.mjs": "9e178c8317d9738341906fcfef0fdfef092a23ed38408eca4f03c4f9c338cbeb",
-    "pages/api/authentication.md": "62094dba11ef9416f4cb2ba19a384c6008c526d87ae69473083638c45e104b3b",
+    "pages/api/authentication.md": "1d2cde5600c2205d0e751bfba71845972db941f2ef96f2e024043e22b1d76773",
     "pages/api/errors.md": "110ca77905e7d659dd33fde4ca79164a1bd268cfdd071f71dbe2c62c1b145367",
     "pages/api/graphql.md": "0b743ccee773f5a51d31f062df9895a3507cceb2a7ea709d1675bc73ce5f4135",
     "pages/api/mcp.md": "42f247c6db1c979ffd8c43876d49182bb08450e049fe6ef5f9e3e2bf22810178",
@@ -52,7 +52,7 @@
     "pages/api/rest.md": "0319388249745d9491b4b4f7c34b6e31a7fe6d8d9e92c192bf762c6af1d7c865",
     "pages/api/validate-documents.md": "b9e90cd688b78e4b834439a9c0844a14ae7e5b9585129dee5b04b5735326f194",
     "pages/guides/domains.md": "e7a3c9b6b39d1cdda1caa7138cd0dc19d13bbcebc85e2471e5fa15b6f0653cb6",
-    "pages/guides/listings-imports.md": "08b29e4f1e6cdac32dd4db2a30d29a9c1c838710f3c57f080e8e89408b9de78d",
+    "pages/guides/listings-imports.md": "7667d8ee5cfe9101983e8886e8389fcabc6c558bdfc2c6f1d69ba1ea5db25457",
     "pages/guides/service-tokens.md": "88bbf04875a2e87f8dab7bc2d0f912fdeed3c433a5bdf595677b8ad01a70cb0c",
     "pages/guides/theming.md": "39c90026c0322aec46a44f55609bf0a72cfcc8e0bf134885a9d7c8cf7550bd28",
     "pages/sdks/ruby.md": "19dad9301ce434337df55867dab9570a4a317bc8527983e914c25894267cf9c0",
@@ -60,6 +60,7 @@
     "pages/start/introduction.md": "dc0a434fd06be0ba0c0dabfa0215a54be1defb2bb4dced973d08c1030ce97ccf",
     "theme/tokens.css": "2ae68799a1ce7f7becbd473cf68dc9b595d29ed03ff23211deacb7891f3f1194",
     "theme/fonts/Figtree-Italic-Variable.woff2": "7242fa62d13d46172816b266f03c027999faa3755a52c2124bc2c440f6f4b983",
+    "theme/fonts/Figtree-OFL.txt": "140d37233e7f3ce7313798befa9600893bcceaf41a55fa0fa5ad52f7f657a268",
     "theme/fonts/Figtree-Variable.woff2": "4ba7d3d096695818fe0686be4f1e82c6b05134e18a22260336130335027462dd"
   }
 }

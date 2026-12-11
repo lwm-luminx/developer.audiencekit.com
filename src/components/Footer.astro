@@ -1,0 +1,25 @@
+---
+// Starlight's footer plus links to this site's third-party notices: the npm packages in its JavaScript
+// (/third-party-licenses.txt, written by scripts/third-party-licenses.mjs) and the Figtree font's license.
+import Default from '@astrojs/starlight/components/Footer.astro';
+---
+
+<Default><slot /></Default>
+<p class="ak-licenses">
+	<a href="/third-party-licenses.txt" rel="license">Open source licenses</a>
+	<span aria-hidden="true">·</span>
+	<a href="/licenses/Figtree-OFL.txt" rel="license">Figtree font license</a>
+	<span aria-hidden="true">·</span>
+	<a href="https://audiencekit.com/acknowledgements/">Acknowledgements</a>
+</p>
+
+<style>
+	.ak-licenses {
+		margin-top: 1rem;
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-gray-3);
+	}
+	.ak-licenses a {
+		color: inherit;
+	}
+</style>

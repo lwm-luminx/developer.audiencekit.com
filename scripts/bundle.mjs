@@ -11,7 +11,7 @@
 // /graphql/next/…, for clients that track the API's next branch.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -80,6 +80,14 @@ for (const page of main.pages.filter((page) => !INTERNAL.includes(page) && !IMPO
 
 rmSync(join(site, 'src/theme'), { recursive: true, force: true });
 cpSync(join(mainDir, 'theme'), join(site, 'src/theme'), { recursive: true });
+
+// The fonts' licenses (Figtree's SIL Open Font License), served at /licenses/… and linked from every page's footer.
+const licenses = join(site, 'public/licenses');
+rmSync(licenses, { recursive: true, force: true });
+mkdirSync(licenses, { recursive: true });
+for (const file of readdirSync(join(mainDir, 'theme/fonts')).filter((f) => f.endsWith('.txt'))) {
+	cpSync(join(mainDir, 'theme/fonts', file), join(licenses, file));
+}
 
 const graphql = join(site, 'public/graphql');
 rmSync(graphql, { recursive: true, force: true });
