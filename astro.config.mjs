@@ -2,6 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import thirdPartyLicenses from './scripts/third-party-licenses.mjs';
 
 // A page scripts/sdks.mjs may not have written (StaffKit is private: without a checkout or vendor/staff-kit/, its
 // pages are left out), so the sidebar lists it only when it exists.
@@ -36,6 +37,8 @@ function newRelicHead() {
 // developer.audiencekit.com: the AudienceKit developer documentation.
 export default defineConfig({
 	site: 'https://developer.audiencekit.com',
+	// /third-party-licenses.txt: every npm package in the browser JavaScript, with its license text (footer link).
+	vite: { plugins: [thirdPartyLicenses({ product: 'developer.audiencekit.com' })] },
 	// Pages that moved when the reference was split per view and the SDK pages were grouped by platform.
 	redirects: {
 		'/api/graphql-reference/': '/reference/staffql/',
@@ -56,6 +59,8 @@ export default defineConfig({
 			// src/theme/ is the design system's tokens and fonts, from the API's bundle.
 			customCss: ['./src/theme/tokens.css', './src/styles/audiencekit.css'],
 			lastUpdated: true,
+			// Footer: Starlight's, plus links to the third-party notices.
+			components: { Footer: './src/components/Footer.astro' },
 			// New Relic's browser agent, filtered (see newRelicHead above). No Google Analytics.
 			head: newRelicHead(),
 			// The start, API and guide pages come from the API's bundle (scripts/bundle.mjs); each page's sidebar.order

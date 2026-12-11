@@ -5,7 +5,7 @@ sidebar:
   order: 5
 ---
 
-Researched locales and venues, People, calendar listings, social profiles and divisions reach an audience as a **listings file**: JSON uploaded on Curate › Imports, posted to [`POST /v1/research/imports`](/api/rest/#research), or sent with the MCP `upload_listings` tool. Each upload runs as a dry run first; nothing is kept until someone imports it.
+Researched locales and venues, People, calendar listings, social profiles, divisions and posters reach an audience as a **listings file**: JSON uploaded on Curate › Imports, posted to [`POST /v1/research/imports`](/api/rest/#research), or sent with the MCP `upload_listings` tool. Each upload runs as a dry run first; nothing is kept until someone imports it.
 
 ## The schema
 
@@ -44,6 +44,7 @@ Say the file's `kind`; without it the kind is guessed from the shape (`events` m
 | `socials` | Social links to fill in | Only networks with no link yet are filled. |
 | `social_proposals` | Social links to propose for review | `candidates` likeliest first. |
 | `divisions` | Official divisions as nested locales | Parents before children. |
+| `posters` | Posters and flyers whose dated events are read with a vision model | Give each poster's venue (`venue_id`, or `venue` with `locale`) and its image (`image_url` or `photo_id`). Add the social post's `post_id` (`instagram:<id>`) so it's never read twice. Only events with a date and a start time are listed, at the venue's event already starting within an hour if there is one. |
 
 Each object accepts the fields its importer reads, plus reviewer fields it ignores (`note`, `notes`, `confidence`, `evidence_url`, `reason`, a calendar listing's `rrule` and `status: tentative`). Anything else is an error, so a typo like `adress` is caught rather than dropped.
 
