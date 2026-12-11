@@ -1,15 +1,16 @@
 ---
 title: Open-source libraries
-description: The MIT-licensed Ruby libraries Love Wins Media builds alongside AudienceKit, what each does and how to install it.
+description: The MIT-licensed Ruby and Rust libraries Love Wins Media builds alongside AudienceKit (graph_query, retcon, diverse_shuffle, velvet-align), what each does and how to install it.
 ---
 
-Alongside AudienceKit, Love Wins Media publishes general-purpose libraries that have nothing AudienceKit-specific in them. Unlike the [SDKs](/licensing/), these are **open source under the MIT License**: use them in any project, with any database or service, and fork them freely.
+Alongside AudienceKit, Love Wins Media publishes general-purpose libraries that have nothing AudienceKit-specific in them. Unlike the [SDKs](/licensing/), these are **open source under the MIT License**: use them in any project, with any database or service, and fork them freely. Every project and its full docs are also listed at [lwm-luminx.github.io](https://lwm-luminx.github.io/) and on [audiencekit.com/open-source](https://audiencekit.com/open-source/).
 
 | Library | What it's for | Install | License |
 | --- | --- | --- | --- |
 | [graph_query](#graph_query) | Graph traversals and Cypher queries for Active Record on PostgreSQL | [RubyGems](https://rubygems.org/gems/graph_query) | MIT |
 | [retcon](#retcon) | VCS-style history, proposals and reverts for Active Record | [RubyGems](https://rubygems.org/gems/retcon) | MIT |
-| [diverse_shuffle](#diverse_shuffle) | A seeded shuffle where neighbouring songs aren't too alike | From GitHub (RubyGems release coming) | MIT |
+| [diverse_shuffle](#diverse_shuffle) | A seeded shuffle where neighbouring songs aren't too alike | [RubyGems](https://rubygems.org/gems/diverse_shuffle) | MIT |
+| [velvet-align](#velvet-align) | Syllable-level lyric timing from audio you own, on your own Mac | [crates.io](https://crates.io/crates/velvet-align) | MIT |
 
 ## graph_query
 
@@ -74,17 +75,31 @@ A seeded shuffle where neighbouring songs aren't too alike. Give it songs, how f
 
 The work runs in Rust as a native extension, with a pure-Ruby engine that gives exactly the same result where the extension isn't built. On a 500-song pool with six rules, the Rust engine places every song in about 40 to 55 ms.
 
-diverse_shuffle isn't on RubyGems yet. Until its first release, install it from GitHub (building the extension needs a Rust toolchain):
+Precompiled gems cover Linux and macOS on x86_64 and ARM; elsewhere the source gem builds the extension with a Rust toolchain, or falls back to the Ruby engine.
 
 ```ruby
-gem 'diverse_shuffle', github: 'lwm-luminx/diverse_shuffle'
+gem 'diverse_shuffle'
 ```
 
 - Three modes: `:greedy`, `:mmr` (maximal marginal relevance) and `:dpp` (determinantal point process).
 - Vector-distance and shared-attribute rules that loosen in levels when nothing else fits, and report how far they loosened.
 - Ruby 3.4 or later.
 
-[Source](https://github.com/lwm-luminx/diverse_shuffle)
+[Docs](https://lwm-luminx.github.io/diverse_shuffle/) · [Source](https://github.com/lwm-luminx/diverse_shuffle) · [RubyGems](https://rubygems.org/gems/diverse_shuffle)
+
+## velvet-align
+
+Times a song's lyrics syllable by syllable, for sing-along captions. It runs on the venue's own Mac with an audio file the venue owns: Demucs separates the vocal stem, a wav2vec2 CTC model aligns the words to it, and each line gets a confidence score. Nothing runs on a server and no audio leaves the Mac. Velvet and Arbiter call it through its C ABI; anyone can use the CLI or the Rust crate, and its output (`velvet-syllables/1`) is plain JSON other players can read.
+
+```sh
+cargo install velvet-align
+```
+
+- A CLI, a Rust library and a C ABI (static and dynamic libraries plus a header).
+- Models run locally on ONNX Runtime and download on first use; no models, audio or lyrics ship in the crate.
+- Also computes Chromaprint-compatible audio fingerprints in process.
+
+[Docs](https://lwm-luminx.github.io/velvet-align/) · [Source](https://github.com/lwm-luminx/velvet-align) · [crates.io](https://crates.io/crates/velvet-align) · [docs.rs](https://docs.rs/velvet-align)
 
 ## Contributing
 
