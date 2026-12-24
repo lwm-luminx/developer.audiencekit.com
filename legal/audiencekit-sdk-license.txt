@@ -1,0 +1,257 @@
+AudienceKit SDK License
+Version 1.3, December 2026
+
+Copyright (c) 2022-2026 Love Wins Media, Inc.
+
+Summary (not part of the license): you may read, use and redistribute this SDK
+unmodified, but only in applications that connect to AudienceKit as hosted by
+Love Wins Media, Inc., with a valid AudienceKit subscription. Every other use is
+prohibited unless Love Wins Media, Inc. permits it in writing and issues an
+audience ID or token for it. This is a source-available license. It is not an
+open source license as the Open Source Initiative defines the term. Nothing else
+is licensed: the SDK must not be modified in any way, misrepresenting the
+Licensor's work is prohibited, and the license is void for anyone who infringes
+the Licensor's intellectual property, harasses, stalks, defames or
+misrepresents its products or owners, or works with someone who does.
+
+The structure of this license follows the PolyForm licenses
+(https://polyformproject.org), with the purpose limitation of a platform SDK
+license: the software may be used only with the Licensor's hosted service.
+
+1. Acceptance
+
+   In order to get any license under these terms, You must agree to them as
+   both strict obligations and conditions to all Your licenses.
+
+2. Definitions
+
+   "Licensor" is Love Wins Media, Inc.
+
+   "Software" is the source code, object code, documentation and other files
+   distributed with this license, in the form the Licensor distributes them.
+
+   "You" is the individual or entity exercising rights under this license,
+   together with every organization that controls, is controlled by, or is
+   under common control with it ("Your company").
+
+   "Hosted Service" is the AudienceKit platform (its API, endpoints and
+   services) when operated by the Licensor or on the Licensor's behalf,
+   including at audiencekit.com and its subdomains, at the domains of the
+   audiences it serves, and in any development, staging or test instance the
+   Licensor provides for building against it.
+
+   "Permitted Application" is an application, website, service, script or
+   tool that uses the unmodified Software only to connect to the Hosted
+   Service, under a valid subscription to the Hosted Service or an Audience
+   Credential the Licensor issued for it.
+
+   "Modification" is any work that is based on the Software or any part of it:
+   a changed, translated, ported or otherwise altered version, and any work
+   that includes or reproduces the Software or a substantial part of it, in
+   source or binary form. An application that only calls, links or depends on
+   the Software, without changing it, is not a Modification, but Sections 4 to
+   8 apply to its use of the Software.
+
+   "Infringing Party" is any person or entity that, at any time, whether
+   before or after this version of the license was adopted, has infringed or
+   does infringe, misappropriates
+   or misuses any copyright, trademark, trade secret or other intellectual
+   property of the Licensor; reverse engineers, decompiles or disassembles
+   any of the Licensor's applications, services, protocols or non-public
+   code, except where applicable law expressly permits it despite this
+   restriction; claims to own, co-own or hold a license to any of
+   it that the Licensor has not granted in writing; claims to represent the
+   Licensor, AudienceKit or Hot Mess without the Licensor's written
+   authority; harasses, stalks, defames or misrepresents the Licensor, its
+   products or services, or its owners; or commits, attempts or takes part
+   in any criminal act against the Licensor, its products, services or
+   systems, or its owners, including unauthorized access, interference with
+   or denial of service, fraud, theft, extortion, threats, harassment or
+   stalking.
+
+   "Audience Credential" is an audience ID, API key, access token, client ID
+   or similar credential that the Licensor issues.
+
+3. Copyright license
+
+   The Licensor grants You a worldwide, royalty-free, non-exclusive copyright
+   license to use, copy, publicly display and distribute the unmodified
+   Software, and to make, use and distribute Permitted Applications, in each
+   case only for the Permitted Purpose in Section 4, or for a use the Licensor
+   permits under Section 6, and subject to this license. No license is granted
+   to modify the Software or to make any Modification (Section 8).
+
+4. Permitted Purpose
+
+   The only purpose this license permits is use with the Hosted Service:
+   developing, building, testing, distributing and running Permitted
+   Applications. Building and testing a Permitted Application against a
+   development or test instance the Licensor provides, or against test
+   doubles in Your own tests while developing it, is use with the Hosted
+   Service.
+
+5. Prohibited uses
+
+   Any use of the Software or a Modification that Section 4 does not permit,
+   and that the Licensor has not permitted under Section 6, is prohibited.
+   That includes, without limitation:
+
+   a. using the Software or a Modification, in whole or in part, with any
+      other implementation, instance or deployment of the AudienceKit API or
+      of a compatible API, whether You, the Licensor's customer or any third
+      party hosts it, or with a proxy, emulator or service that stands in for
+      the Hosted Service;
+   b. using the Software or a Modification to build, test, benchmark or
+      operate such an implementation, or a product or service that replaces or
+      competes with the Hosted Service;
+   c. porting, extracting or adapting the Software, or substantial parts of
+      it, for use with any other service; and
+   d. removing, disabling, falsifying or circumventing how the Software
+      identifies an application or audience to the Hosted Service, including
+      any Audience Credential.
+
+6. Other uses: written permission and an Audience Credential
+
+   A use that Section 4 does not permit is licensed only if, before that use
+   begins, You have both:
+
+   a. the Licensor's express permission for that use, in a written agreement
+      signed by an authorized officer of Love Wins Media, Inc. that describes
+      the use; and
+   b. an Audience Credential that the Licensor issued for that use, which You
+      must use only for that use and keep configured in the Software or
+      Modification You use, so that the use can be identified and its
+      compliance verified.
+
+   The Licensor may grant, refuse or set conditions on such permission at its
+   sole discretion. Permission is never implied from conduct, delay, access
+   to the source code, or the issue of an Audience Credential alone. It ends
+   when the written agreement ends or the Licensor revokes the Audience
+   Credential, and the written agreement controls where it differs from this
+   license.
+
+7. No misrepresentation
+
+   You must not misrepresent the Software or the Licensor's work. In
+   particular, You must not:
+
+   a. claim or imply that You or anyone other than the Licensor wrote, owns
+      or originated the Software or any part of it;
+   b. remove, alter or obscure any copyright, authorship or license notice
+      in the Software;
+   c. present a Modification, or a work based on the Software, as the
+      Licensor's original work, or present the Software as Yours; or
+   d. claim or imply that the Licensor sponsors, endorses, approves or is
+      affiliated with You, a Modification or an application, unless the
+      Licensor has agreed to it in writing.
+
+   This prohibition is express. Any misrepresentation is a material breach
+   of this license and is not a use this license permits. It may also
+   violate laws on copyright management information, false designation of
+   origin, false endorsement or unfair competition, and nothing in this
+   license waives any right or remedy the Licensor has under them.
+
+8. No modification, and no use alongside infringement
+
+   a. The Software must not be modified in any way. You must not change,
+      patch, translate, port, adapt or create a Modification of the Software
+      or any part of it, and no Modification is licensed, unless the Licensor
+      permits that Modification under Section 6. An application that only
+      calls, links or depends on the unchanged Software is not a
+      Modification.
+   b. No license under this license is granted to, or survives for, an
+      Infringing Party. You must not use, copy or distribute the Software, or
+      a Permitted Application that includes it, in, with or in support of any
+      product, service or project of an Infringing Party, or one that is built
+      on, includes or relies on material taken from the Licensor without
+      permission. Any such use is not licensed. The same applies to anyone
+      who knowingly works with, or supports, an Infringing Party, and to any
+      product, service or project that includes, is derived from or relies
+      on anything an Infringing Party took from the Licensor: that condition
+      passes to every copy and every later recipient of it.
+   c. If You become an Infringing Party, knowingly work with or support one,
+      or use the Software as paragraph b prohibits, all Your licenses under
+      this license end immediately, completely and automatically, without
+      notice. A criminal act against the Licensor, its products, services,
+      systems or owners ends them the moment it is committed or attempted.
+      The notice and cure period in Section 12 does not apply,
+      and no Audience Credential, subscription or agreement with anyone other
+      than the Licensor gives You any right to continue.
+
+9. Distribution and notices
+
+   You may distribute copies of the unmodified Software, in source or binary
+   form, on their own or as part of Permitted Applications, if You:
+
+   a. include a copy of this license, or a notice that says where to find
+      it, and keep the copyright notices above;
+   b. distribute the Software only unmodified; and
+   c. comply with Sections 7 and 8.
+
+   A Permitted Application that includes the Software may carry its own
+   license for the rest of its code, so long as the Software within it stays
+   unmodified and under this license and Sections 4 to 8 apply to the
+   application's use of it.
+
+10. Patent license and patent defense
+
+   The Licensor grants You a patent license for the Software that covers
+   patent claims the Licensor can license, or becomes able to license, that
+   You would infringe by using the Software as this license permits. If You
+   or Your company make any written claim that the Software infringes or
+   contributes to infringement of any patent, Your patent license for the
+   Software ends immediately.
+
+11. No other rights
+
+   The licenses in Sections 3 and 10 are the only licenses granted. No other
+   license or right of any kind is granted, whether expressly, by
+   implication, by estoppel, by exhaustion or otherwise, and the Licensor
+   reserves every right this license does not expressly grant. This license
+   does not grant access
+   to the Hosted Service, which is governed by the Licensor's terms of
+   service, and does not grant any right to use the names, logos or
+   trademarks of the Licensor, of AudienceKit, or of any audience or
+   application, except to describe the origin of the Software as Section 9
+   requires.
+
+12. Violations
+
+   The first time You are notified in writing that You have violated any of
+   these terms, or done anything with the Software that this license does not
+   permit, except as Section 8 c provides, Your licenses can continue if You
+   come into full compliance, and stop the violating use, within 30 days of
+   the notice. Otherwise all Your
+   licenses end immediately. The Licensor may also revoke any Audience
+   Credential used in a violation. Use of the Software after Your licenses end
+   is unlicensed.
+
+   When Your licenses end, for any reason, You must at once stop all use and
+   distribution of the Software and of every Permitted Application or other
+   product, service or project that includes it, and destroy or permanently
+   delete every copy of the Software, every Modification and every work
+   derived from it in Your possession or control, including copies held for
+   You by others. Within 10 days of the Licensor's written request, You must
+   certify in writing, signed by You or an officer of Your company, that You
+   have done so.
+
+   Sections 1, 2, 5, 7, 8, 11, 12, 13 and 14 survive the end of Your licenses.
+
+13. Disclaimer of warranty and limitation of liability
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OR CONDITION OF ANY
+   KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. AS
+   FAR AS THE LAW ALLOWS, IN NO EVENT SHALL THE LICENSOR OR THE COPYRIGHT
+   HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
+   ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+   CONNECTION WITH THESE TERMS, THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+   THE SOFTWARE.
+
+14. Earlier versions
+
+   Copies of the Software that the Licensor released under the MIT License,
+   or under an earlier version of this license, before this version was
+   adopted remain available to their recipients under the terms they were
+   released with. The Software's README lists those releases. This version
+   applies to the Software from the first release that carries it.

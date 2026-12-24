@@ -296,7 +296,7 @@ AudienceKit calls the audience's \`graphql\` endpoint, StaffKit its \`staffql\` 
 
 ## License
 
-The SDKs are **source-available, not open source**. They ship under the [AudienceKit SDK License](https://github.com/lwm-luminx/audience-kit-sdk/blob/main/LICENSE), which lets you build them into apps and services that connect to AudienceKit as hosted by Love Wins Media (audiencekit.com, the audiences' own domains, and the development instances it provides), and nothing else: not another implementation of the API. Changes are allowed only in a GitHub fork of the repository, after written notice to Love Wins Media (an app that only depends on the unchanged SDK needs neither), and misrepresenting where the code came from is prohibited. Any other use needs written permission from Love Wins Media, Inc. See [Licensing](/licensing/) for a plain-language summary.
+The SDKs are **source-available, not open source**. They ship under the [AudienceKit SDK License, version 1.3](/licenses/audiencekit-sdk-license.txt), which lets you build the unmodified SDKs into apps and services that connect to AudienceKit as hosted by Love Wins Media (audiencekit.com, the audiences' own domains, and the development instances it provides), under a valid subscription, and nothing else: not another implementation of the API, and no changed version of the SDKs. Misrepresenting where the code came from is prohibited. Any other use needs written permission from Love Wins Media, Inc. See [Licensing](/licensing/) for a plain-language summary.
 
 ## Versions and the API
 

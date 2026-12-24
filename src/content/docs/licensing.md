@@ -9,21 +9,26 @@ This page is a summary to help you find your way. The license text in each repos
 
 ## The SDKs are source-available
 
-The AudienceKit SDKs ([audience-kit-sdk](https://github.com/lwm-luminx/audience-kit-sdk), and StaffKit) are published so you can read them, build them into your apps and services, and see exactly what they send. They are **not open source**. They ship under the [AudienceKit SDK License](https://github.com/lwm-luminx/audience-kit-sdk/blob/main/LICENSE) whose central condition is that the SDKs, and anything derived from them, may be used only with AudienceKit as hosted by Love Wins Media, Inc.
+The AudienceKit SDKs (AudienceKit and StaffKit) are distributed so you can build them into your apps and services and see exactly what they send. They are **not open source**. They ship under the [AudienceKit SDK License, version 1.3](/licenses/audiencekit-sdk-license.txt). Its central condition is that the SDKs are used unmodified and only with AudienceKit as hosted by Love Wins Media, Inc.
 
 ## What you can do
 
-- Build the SDKs into apps, websites, bots and services that connect to the hosted AudienceKit API (`api.audiencekit.com`, the audiences' own domains, and the development instances Love Wins Media provides).
+- Build the unmodified SDKs into apps, websites, bots and services that connect to the hosted AudienceKit API (`api.audiencekit.com`, the audiences' own domains, and the development instances Love Wins Media provides), under a valid AudienceKit subscription or a credential Love Wins Media issued for that use.
 - Ship those apps commercially. AudienceKit takes no commission on your sales; platform plans carry their own costs.
-- Read and audit the source, and report security issues.
+- Read and audit the source you receive, and report security issues.
 
 ## What you can't do
 
-- Use the SDKs, or code derived from them, with another implementation of the AudienceKit API, or to build one.
-- Change the SDKs anywhere but a fork of their repository, made with GitHub's fork function, and only after telling Love Wins Media in writing (for example, by opening an issue titled "Derived work notice" that names you, how to reach you, and the fork). An app that only calls or depends on the unchanged SDK needs no fork or notice.
+- Change the SDKs in any way. Version 1.3 licenses no modified, translated or ported version. An app that only calls or depends on the unchanged SDK isn't a modification.
+- Use the SDKs, or anything taken from them, with another implementation of the AudienceKit API, or to build one.
 - Misrepresent where the code came from, or remove or alter its copyright and attribution notices.
+- Use them at all if you infringe Love Wins Media's intellectual property, or work with someone who does. The license doesn't cover that, and it ends at once for anyone who starts.
 
-Any other use needs a written agreement signed by Love Wins Media, Inc., and an audience credential issued for it.
+Any other use needs a written agreement signed by an officer of Love Wins Media, Inc., and an audience credential issued for it.
+
+When a license ends, every copy of the SDK has to be deleted, and Love Wins Media can ask for written confirmation.
+
+Releases that went out earlier under the MIT License or an earlier version of this license keep the terms they were released with.
 
 ## Our open-source libraries
 
