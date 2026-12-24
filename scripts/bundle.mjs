@@ -88,6 +88,12 @@ mkdirSync(licenses, { recursive: true });
 for (const file of readdirSync(join(mainDir, 'theme/fonts')).filter((f) => f.endsWith('.txt'))) {
 	cpSync(join(mainDir, 'theme/fonts', file), join(licenses, file));
 }
+// Our own license texts (legal/), so the links in the SDK packages and on the Licensing page open for everyone: the
+// SDK's repository is private. legal/audiencekit-sdk-license.txt is a copy of that repository's LICENSE; replace it
+// whenever the license's version changes.
+for (const file of readdirSync(join(site, 'legal')).filter((f) => f.endsWith('.txt'))) {
+	cpSync(join(site, 'legal', file), join(licenses, file));
+}
 
 const graphql = join(site, 'public/graphql');
 rmSync(graphql, { recursive: true, force: true });
