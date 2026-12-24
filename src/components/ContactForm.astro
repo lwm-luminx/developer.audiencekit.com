@@ -5,6 +5,8 @@
 // offers the same message as an email instead.
 const CONTACT_API = 'https://api.audiencekit.com/v1/public/contact';
 const CONTACT_EMAIL = 'rick@lovewins.media';
+// Cloudflare Turnstile's public key (the bot check). The API enforces it once TURNSTILE_SECRET_KEY is set there.
+const TURNSTILE_SITE_KEY = '0x4AAAAAAHAMdJKNlEHoz4oV';
 const topics = [
   ['developer', 'Building on AudienceKit (API, SDKs, partner apps)'],
   ['community', 'Running a community or audience'],
@@ -23,6 +25,7 @@ const topics = [
   <label>Message<textarea name="message" rows="6" required maxlength="5000" placeholder="What you’re building, and what you need from us."></textarea></label>
   <label class="dev-contact__honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
   <input type="hidden" name="page_url" data-page-url>
+  <div class="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY}></div>
   <p class="dev-contact__error" data-contact-error role="alert" hidden></p>
   <button type="submit">Send</button>
 </form>
@@ -30,6 +33,7 @@ const topics = [
   <p><strong>Thanks, we’ve got it.</strong> We’ll reply to the email you gave us.</p>
 </div>
 
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script is:inline define:vars={{ contactEmail: CONTACT_EMAIL }}>
   (function () {
     var form = document.querySelector('[data-contact-form]');
@@ -40,12 +44,12 @@ const topics = [
     form.querySelector('[data-page-url]').value = location.href;
     var labels = { name: 'your name', email: 'a valid email', message: 'a message' };
     function show(text) { error.textContent = text; error.hidden = false; }
-    function emailInstead() {
+    function emailInstead(why) {
       var data = new FormData(form);
       var link = document.createElement('a');
       link.href = 'mailto:' + contactEmail + '?subject=' + encodeURIComponent('AudienceKit developers') + '&body=' + encodeURIComponent(data.get('message') + '\n\n' + data.get('name'));
       link.textContent = 'Send it as an email instead';
-      error.textContent = 'We couldn’t send that just now. ';
+      error.textContent = why || 'We couldn’t send that just now. ';
       error.append(link, '.');
       error.hidden = false;
     }
@@ -64,9 +68,11 @@ const topics = [
         .then(function (res) {
           submit.disabled = false;
           if (res.status === 201) { form.hidden = true; done.hidden = false; done.focus(); return; }
+          // A bot-check token works once, so get a new one for the next try.
+          if (window.turnstile) window.turnstile.reset();
           if (res.status === 422 && res.body && res.body.errors) {
             var errs = res.body.errors;
-            if (errs.form) { show(errs.form[0].charAt(0).toUpperCase() + errs.form[0].slice(1) + '.'); return; }
+            if (errs.form) { emailInstead('We couldn’t confirm you’re not a robot. Please try again. Still stuck? '); return; }
             show('Please check your ' + Object.keys(errs).join(' and ') + '.');
             return;
           }
@@ -79,7 +85,7 @@ const topics = [
 </script>
 
 <style>
-  .dev-contact { display: grid; gap: 1rem; margin-top: 1.5rem; max-width: 44rem; }
+  .dev-contact:not([hidden]) { display: grid; gap: 1rem; margin-top: 1.5rem; max-width: 44rem; }
   .dev-contact__row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
   .dev-contact label { display: grid; gap: .4rem; font-size: var(--sl-text-sm); font-weight: 600; color: var(--sl-color-white); }
   .dev-contact__optional { font-weight: 400; color: var(--sl-color-gray-3); }
